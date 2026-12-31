@@ -1,0 +1,144 @@
+/* Hallmark · v2.0.0 | theme: light editorial-cobalt (IngestOS) | signal: #1508ee */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-signal: var(--signal);
+  --color-signal-dim: var(--signal-dim);
+  --color-signal-ink: var(--signal-ink);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  --background: #fbf8f4;
+  --foreground: #0a0817;
+  --surface: #f3efe9;
+  --surface-elevated: #ffffff;
+  --ink-muted: #4b4958;
+  --ink-subtle: #6e6c7b;
+  --hairline: rgba(10, 8, 23, 0.1);
+  --hairline-strong: rgba(10, 8, 23, 0.18);
+  --signal: #1508ee;
+  --signal-dim: rgba(21, 8, 238, 0.08);
+  --signal-ink: #ffffff;
+
+  --card: #ffffff;
+  --card-foreground: #0a0817;
+  --popover: #ffffff;
+  --popover-foreground: #0a0817;
+  --primary: #1508ee;
+  --primary-foreground: #ffffff;
+  --secondary: #f3efe9;
+  --secondary-foreground: #0a0817;
+  --muted: #f3efe9;
+  --muted-foreground: #4b4958;
+  --accent: #ece7df;
+  --accent-foreground: #0a0817;
+  --destructive: #dc2626;
+  --border: rgba(10, 8, 23, 0.1);
+  --input: rgba(10, 8, 23, 0.16);
+  --ring: #1508ee;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--signal);
+    color: var(--signal-ink);
+  }
+}
+
+/* Keep native select chevrons cleanly inset inside rounded borders app-wide */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%234b4958' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 0.875rem;
+  padding-inline-end: 2.35rem;
+}
+
+.signal-mask-x {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+.hairline-grid {
+  background-image:
+    linear-gradient(to right, rgba(10, 8, 23, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 8, 23, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .motion-safe-only {
+    animation: none !important;
+    transition: none !important;
+  }
+}
