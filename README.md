@@ -30,7 +30,7 @@ IngestOS takes **CSV, Excel (.xlsx), and JSON** uploads, suggests English and Ge
 | API | Python 3.12+, FastAPI, Pydantic, Uvicorn | Request validation and import orchestration |
 | Ingestion | Python CSV/JSON, openpyxl, RapidFuzz | File parsing, Excel values, and approximate header matching |
 | Persistence | Cloudflare D1 | Versioned schema fields, staged rows, committed records, templates, and audit data |
-| Deployment | Vercel (`frontend`) + separate FastAPI host (`backend`) | Frontend calls backend via `NEXT_PUBLIC_API_URL`. |
+| Deployment | Cloudflare Workers with OpenNext and FastAPI | The frontend forwards API calls to the backend Worker. |
 
 Stack marks from [Iconify Simple Icons](https://icon-sets.iconify.design/simple-icons/).
 
@@ -65,7 +65,7 @@ npm ci
 npm run dev
 ```
 
-Open [the web app](http://localhost:3000). The API defaults to [port 8000](http://127.0.0.1:8000/health). Set `NEXT_PUBLIC_API_URL` in the frontend environment to use a deployed backend. During `npm run dev`, Next.js forwards requests under `/_backend` to that URL. In production, set `FRONTEND_ORIGIN` on the backend to the frontend's browser origin.
+Open [the web app](http://localhost:3000). The API defaults to [port 8000](http://127.0.0.1:8000/health). Set `NEXT_PUBLIC_API_URL` in the frontend environment to use a deployed backend. Next.js forwards requests under `/_backend` during local development and on Cloudflare.
 
 > **Try a full import.** Open **Imports → New Import**, load the sample German subcontractors CSV, select a schema, and choose an import mode. Review the column mappings, run validation, and inspect the deliberately malformed email. Export the errors if needed, then commit the valid rows and find them under **Records**.
 
@@ -179,10 +179,14 @@ Use FastAPI's [Swagger UI](http://127.0.0.1:8000/docs), [ReDoc](http://127.0.0.1
 
 ## Deployment
 
-Deploy `frontend/` on **Vercel** and `backend/` separately:
+Deploy the frontend as the **`ingest-frontend`** Cloudflare Worker. In Cloudflare Builds, point the root directory to the frontend repository root and use these commands:
 
-- **Vercel (`frontend` root directory):** set `NEXT_PUBLIC_API_URL` to your deployed backend URL.
-- **Backend (`backend` root directory):** set `FRONTEND_ORIGIN` to your Vercel URL, `JWT_SECRET_KEY`, `CLOUDFLARE_API_TOKEN`, and `CLOUDFLARE_D1_REQUIRE_HTTP=1`. Cloudflare D1/R2 config lives in [`backend/cloudflare/wrangler.jsonc`](backend/cloudflare/wrangler.jsonc).
+| Cloudflare Builds setting | Command |
+|---|---|
+| Build command | `npm run build:cloudflare` |
+| Deploy command | `npm run deploy:cloudflare` |
+
+The `name` and `WORKER_SELF_REFERENCE` service in `wrangler.jsonc` must both match `ingest-frontend`. The Cloudflare build defaults to the existing `inngestos-backend` Worker. Set `NEXT_PUBLIC_API_URL` as a **build variable** to point to a different HTTPS backend. [OpenNext deployment guide](https://opennext.js.org/cloudflare/get-started)
 
 ## Tests and maintenance
 

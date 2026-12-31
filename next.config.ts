@@ -3,12 +3,14 @@ import type { NextConfig } from "next";
 const apiUrl = (
   process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000"
 ).replace(/\/+$/, "");
+const cloudflareBuild = process.env.NEXT_PUBLIC_CLOUDFLARE_BUILD === "1";
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  cacheComponents: !cloudflareBuild,
+  partialPrefetching: !cloudflareBuild,
   async rewrites() {
-    if (process.env.NODE_ENV !== "development" || !/^https?:\/\//i.test(apiUrl)) {
+    const proxyApi = process.env.NODE_ENV === "development" || cloudflareBuild;
+    if (!proxyApi || !/^https?:\/\//i.test(apiUrl)) {
       return [];
     }
 

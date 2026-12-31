@@ -2,10 +2,9 @@ const API_URL = (
   process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000"
 ).replace(/\/+$/, "");
 
-const API_BASE =
-  process.env.NODE_ENV === "development" && /^https?:\/\//i.test(API_URL)
-    ? "/_backend"
-    : API_URL;
+const proxyApi =
+  process.env.NODE_ENV === "development" || process.env.NEXT_PUBLIC_CLOUDFLARE_BUILD === "1";
+const API_BASE = proxyApi && /^https?:\/\//i.test(API_URL) ? "/_backend" : API_URL;
 
 export type SchemaFieldDef = {
   field_name: string;
