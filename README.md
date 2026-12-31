@@ -184,9 +184,9 @@ Deploy the frontend as the **`ingest-frontend`** Cloudflare Worker. In Cloudflar
 | Cloudflare Builds setting | Command |
 |---|---|
 | Build command | Leave blank |
-| Deploy command | `npm run deploy:cloudflare` |
+| Deploy command | `npx wrangler deploy` |
 
-The deploy script builds the OpenNext Worker and uploads it in the same command. A plain `npm run build` only produces Next.js output. For a local check without uploading a Worker version, run `npm run deploy:cloudflare -- --dry-run`.
+Workers Builds compiles OpenNext during dependency installation when Cloudflare sets `WORKERS_CI=1`. This also prepares the bundle for a dashboard command that invokes OpenNext deploy directly. The deploy script builds the bundle itself when run locally. For a local check without uploading a Worker version, run `npm run deploy:cloudflare -- --dry-run`.
 
 The `name` and `WORKER_SELF_REFERENCE` service in `wrangler.jsonc` must both match `ingest-frontend`. The Cloudflare build defaults to the existing `inngestos-backend` Worker. Set `NEXT_PUBLIC_API_URL` as a **build variable** to point to a different HTTPS backend. [OpenNext deployment guide](https://opennext.js.org/cloudflare/get-started)
 

@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "postinstall": "node -e \"if (process.env.WORKERS_CI === '1') require('node:child_process').execSync('npm run build:cloudflare', { stdio: 'inherit' })\"",
     "build": "next build",
     "build:cloudflare": "NEXT_PUBLIC_CLOUDFLARE_BUILD=1 NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-https://inngestos-backend.visakotipavankumar.workers.dev} opennextjs-cloudflare build",
     "deploy:cloudflare": "npm run build:cloudflare && wrangler deploy",
